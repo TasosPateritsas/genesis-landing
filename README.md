@@ -45,3 +45,10 @@ npm start
 ## Deploy
 
 Connected to Vercel from the `main` branch.
+
+Use these commands in Workers Builds for `genesis-landing`.
+
+- Build command `npx opennextjs-cloudflare build`
+- Deploy command `npx opennextjs-cloudflare deploy`
+
+After the Cloudflare build command finishes, run `npx opennextjs-cloudflare preview` to test the Worker locally.
