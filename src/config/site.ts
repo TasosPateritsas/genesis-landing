@@ -19,7 +19,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://padsolv.com
 export const site = {
   name: "Padsolv",
   url: SITE_URL,
-  email: "hello@genesis.studio",
+  email: "info@padsolv.com",
   /** E.164 number. Falls back to the placeholder display until this is set. */
   phone: null as string | null,
   phoneDisplay: "+30 69X XXX XXXX",
