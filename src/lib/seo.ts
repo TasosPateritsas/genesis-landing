@@ -6,12 +6,12 @@ import { localizePath, type PublicPath } from "@/lib/routes";
 
 const HOME = {
   en: {
-    title: "Genesis — Software Agency in Athens | Websites, Apps & AI",
+    title: "Padsolv — Software Agency in Athens | Websites, Apps & AI",
     description:
       "Three engineers in Athens building websites, eshops, apps, AI agents and AI workflows — and running the tech behind them as your in-house team.",
   },
   el: {
-    title: "Genesis — Κατασκευή ιστοσελίδων, εφαρμογών & AI | Αθήνα",
+    title: "Padsolv — Κατασκευή ιστοσελίδων, εφαρμογών & AI | Αθήνα",
     description:
       "Κατασκευή ιστοσελίδων, eshop, εφαρμογών και AI agents στην Αθήνα. Τρεις μηχανικοί που χτίζουν και υποστηρίζουν το προϊόν σας σαν in-house ομάδα.",
   },
@@ -22,8 +22,8 @@ export function isProductionIndexable() {
 }
 
 function titled(title: string): Metadata["title"] {
-  if (title.startsWith("Genesis —") || title.endsWith(" | Genesis")) return { absolute: title };
-  if (title.endsWith(" - Genesis")) return title.slice(0, -" - Genesis".length);
+  if (title.startsWith("Padsolv —") || title.endsWith(" | Padsolv")) return { absolute: title };
+  if (title.endsWith(" - Padsolv")) return title.slice(0, -" - Padsolv".length);
   return title;
 }
 
@@ -115,7 +115,7 @@ export function projectMetadata(locale: Locale, project: Project) {
   return buildPageMetadata({
     locale,
     path: `/work/${project.slug}` as PublicPath,
-    title: meta?.title[locale] ?? `${project.name[locale]} - Genesis`,
+    title: meta?.title[locale] ?? `${project.name[locale]} - Padsolv`,
     description: meta?.description?.[locale] ?? project.intro[locale],
   });
 }

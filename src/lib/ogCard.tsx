@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { BrandMark } from "@/components/Logo";
+import { site } from "@/config/site";
 import type { Locale } from "@/data/content";
 import type { Project } from "@/data/projects";
 
@@ -34,13 +36,6 @@ function dataUrl(publicPath: string) {
   return `data:image/${kind};base64,${bytes.toString("base64")}`;
 }
 
-export function projectShareAlt(project: Project, locale: Locale) {
-  const share = project.meta?.share[locale];
-  const name = project.slug === "techne" ? "Techne" : project.name[locale];
-  if (!share) return `${name} — Genesis`;
-  return locale === "el" ? `${name} — ${share}, από τη Genesis` : `${name} — ${share} by Genesis`;
-}
-
 export function siteOgImage(line1: string, line2: string) {
   return new ImageResponse(
     (
@@ -55,7 +50,10 @@ export function siteOgImage(line1: string, line2: string) {
           ...background,
         }}
       >
-        <div style={{ fontSize: 84, fontWeight: 600, color: "#0F6E56", letterSpacing: -1 }}>Genesis.</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 76, fontWeight: 600, color: site.colors.dark, letterSpacing: -3 }}>
+          <BrandMark size={70} color={site.colors.brand} />
+          {site.name}
+        </div>
         <div style={{ fontSize: 54, fontWeight: 600, color: "#14181A", marginTop: 28, letterSpacing: -1 }}>{line1}</div>
         <div style={{ fontSize: 54, fontWeight: 600, color: "#0F6E56", letterSpacing: -1 }}>{line2}</div>
       </div>
@@ -144,13 +142,10 @@ export function projectOgImage(project: Project, locale: Locale) {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "#0F6E56",
-              color: "#ffffff",
-              fontSize: 32,
-              fontWeight: 600,
+              background: site.colors.dark,
             }}
           >
-            G.
+            <BrandMark size={40} color={site.colors.mint} />
           </div>
         </div>
       </div>

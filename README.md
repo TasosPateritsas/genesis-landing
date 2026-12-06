@@ -1,6 +1,6 @@
-# Genesis
+# Padsolv
 
-Single-page landing site for **Genesis**, a 3-person tech agency in Athens, Greece.
+Single-page landing site for **Padsolv**, a 3-person tech agency in Athens, Greece.
 
 ## Stack
 
@@ -25,7 +25,7 @@ The site is bilingual. English is the default and stays unprefixed. Greek lives 
 - English: `/`, `/services`, `/contact`
 - Greek: `/el`, `/el/services`, `/el/contact`
 
-The `[EN | EL]` toggle opens the same page in the other language. Old `?lang=el` links redirect to the matching `/el` URL. The brand name **Genesis** never translates.
+The `[EN | EL]` toggle opens the same page in the other language. Old `?lang=el` links redirect to the matching `/el` URL. The brand name **Padsolv** never translates.
 
 ## Build
 

@@ -36,8 +36,8 @@ export const chalkino: Project = {
   year: "2025",
   meta: {
     title: L(
-      "Chalkino Katsaroli: Home-Cooking Kitchen, Chalkida | Genesis",
-      "Χάλκινο Κατσαρόλι: site μαγειρείου, Χαλκίδα | Genesis",
+      "Chalkino Katsaroli: Home-Cooking Kitchen, Chalkida | Padsolv",
+      "Χάλκινο Κατσαρόλι: site μαγειρείου, Χαλκίδα | Padsolv",
     ),
     share: L("Home-cooking kitchen, Chalkida", "site μαγειρείου, Χαλκίδα"),
   },

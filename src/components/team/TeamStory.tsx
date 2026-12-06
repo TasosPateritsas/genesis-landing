@@ -32,7 +32,7 @@ function CommitCopy({
 
 function DesktopGraph({ locale }: { locale: Locale }) {
   return (
-    <svg className="team-story-desktop" viewBox="0 0 1120 320" role="img" aria-label="Genesis timeline">
+    <svg className="team-story-desktop" viewBox="0 0 1120 320" role="img" aria-label="Padsolv timeline">
       <text className="team-story-branch is-despoina" x="20" y="32">
         despoina
       </text>
@@ -76,7 +76,7 @@ function DesktopGraph({ locale }: { locale: Locale }) {
 
 function MobileGraph({ locale }: { locale: Locale }) {
   return (
-    <svg className="team-story-mobile" viewBox="0 0 400 640" role="img" aria-label="Genesis timeline">
+    <svg className="team-story-mobile" viewBox="0 0 400 640" role="img" aria-label="Padsolv timeline">
       <text className="team-story-branch is-despoina" x="18" y="20">
         despoina
       </text>
@@ -253,7 +253,7 @@ export function TeamStory() {
           <SideTitle id="team-story-heading" title={storyTitle} className="gx-up" />
           <div ref={terminalRef} className="team-terminal">
             <div className="team-terminal-bar">
-              <p className="team-terminal-title">team@genesis: ~/genesis</p>
+              <p className="team-terminal-title">team@padsolv: ~/padsolv</p>
               <div className="team-terminal-controls" aria-hidden>
                 <span />
                 <span />

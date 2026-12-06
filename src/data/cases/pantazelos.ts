@@ -36,8 +36,8 @@ export const pantazelos: Project = {
   year: "2026",
   meta: {
     title: L(
-      "Pantazelos Real Estate: Website, Skroponeria | Genesis",
-      "Pantazelos Real Estate: μεσιτικό site, Σκροπονέρια | Genesis",
+      "Pantazelos Real Estate: Website, Skroponeria | Padsolv",
+      "Pantazelos Real Estate: μεσιτικό site, Σκροπονέρια | Padsolv",
     ),
     share: L("Website, Skroponeria", "μεσιτικό site, Σκροπονέρια"),
   },

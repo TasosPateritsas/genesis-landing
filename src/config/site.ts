@@ -17,7 +17,7 @@ const stats: readonly Stat[] = [
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://padsolv.com";
 
 export const site = {
-  name: "Genesis",
+  name: "Padsolv",
   url: SITE_URL,
   email: "hello@genesis.studio",
   /** E.164 number. Falls back to the placeholder display until this is set. */
@@ -54,7 +54,7 @@ export const site = {
     captions: { en: "", el: "" },
     chapters: [
       { seconds: 0, label: { en: "Who are we?", el: "Ποιοι είμαστε;" } },
-      { seconds: 45, label: { en: "Why did we start Genesis?", el: "Γιατί ξεκινήσαμε τη Genesis;" } },
+      { seconds: 45, label: { en: "Why did we start Padsolv?", el: "Γιατί ξεκινήσαμε την Padsolv;" } },
       {
         seconds: 90,
         label: { en: "What is it like to work with us?", el: "Πώς είναι να δουλεύει κανείς μαζί μας;" },

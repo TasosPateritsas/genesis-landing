@@ -374,14 +374,14 @@ export const weddingflow: Project = {
     "Ένα marketplace γάμου τριών πλευρών — σχεδιασμένο και χτισμένο από εμάς, από την πρώτη αναζήτηση χώρου ως το πλάνο τραπεζιών.",
   ),
   meta: {
-    title: L("Weddingflow: Wedding Marketplace | Genesis", "Weddingflow: marketplace γάμου | Genesis"),
+    title: L("Weddingflow: Wedding Marketplace | Padsolv", "Weddingflow: marketplace γάμου | Padsolv"),
     description: L(
       "A three-sided wedding marketplace for couples, venues and wedding pros — designed and built in-house, launching in June 2027.",
       "Ένα marketplace γάμου τριών πλευρών για ζευγάρια, χώρους και επαγγελματίες — σχεδιασμένο και χτισμένο από εμάς, με κυκλοφορία τον Ιούνιο 2027.",
     ),
     share: L("Wedding marketplace", "Marketplace γάμου"),
   },
-  client: L("Weddingflow · a Genesis product", "Weddingflow · προϊόν της Genesis"),
+  client: L("Weddingflow · a Padsolv product", "Weddingflow · προϊόν της Padsolv"),
   services: L("Strategy · Design · Development", "Στρατηγική · Σχεδιασμός · Ανάπτυξη"),
   year: "2026",
   storyTitle: L("Your wedding, from one place.", "Ο γάμος σας, από ένα σημείο."),
@@ -404,7 +404,7 @@ export const weddingflow: Project = {
     ),
   ],
   weddingflow: {
-    productBadge: L("A GENESIS PRODUCT", "ΕΝΑ ΠΡΟΪΟΝ ΤΗΣ GENESIS"),
+    productBadge: L("A PADSOLV PRODUCT", "ΕΝΑ ΠΡΟΪΟΝ ΤΗΣ PADSOLV"),
     countdownLabel: L("Launching June 2027", "Κυκλοφορεί τον Ιούνιο 2027"),
     countdownUnits: [
       L("Days", "Μέρες"),

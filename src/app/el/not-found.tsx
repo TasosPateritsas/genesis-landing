@@ -3,7 +3,7 @@ import { NotFoundPage } from "@/components/NotFoundPage";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: { absolute: "Η σελίδα δεν βρέθηκε | Genesis" },
+  title: { absolute: "Η σελίδα δεν βρέθηκε | Padsolv" },
   robots: { index: false, follow: false },
 };
 

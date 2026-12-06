@@ -31,8 +31,8 @@ export const salty: Project = {
   ),
   meta: {
     title: L(
-      "Salty Boat Trips: Boat Tour Booking Site, Mykonos | Genesis",
-      "Salty Boat Trips: site κρατήσεων εκδρομών, Μύκονος | Genesis",
+      "Salty Boat Trips: Boat Tour Booking Site, Mykonos | Padsolv",
+      "Salty Boat Trips: site κρατήσεων εκδρομών, Μύκονος | Padsolv",
     ),
     description: L(
       "A premium charter site for private RIB trips, day cruises and boat transfers in Mykonos — built to turn browsing into booking requests.",

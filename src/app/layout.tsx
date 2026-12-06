@@ -26,8 +26,8 @@ const colorTokens = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Genesis",
-    template: "%s | Genesis",
+    default: site.name,
+    template: `%s | ${site.name}`,
   },
   robots: isProductionIndexable()
     ? { index: true, follow: true }
@@ -46,6 +46,7 @@ function organizationJsonLd(includeWebsite: boolean) {
         "@id": `${SITE_URL}/#org`,
         name: site.name,
         url: site.url,
+        logo: new URL("/apple-icon.png", SITE_URL).href,
         description: "Software agency in Athens building websites, eshops, apps, AI agents and AI workflows.",
         email: site.email,
         address: {
@@ -72,7 +73,7 @@ function organizationJsonLd(includeWebsite: boolean) {
         ],
       },
       ...(includeWebsite
-        ? [{ "@type": "WebSite", name: "Genesis", url: SITE_URL }]
+        ? [{ "@type": "WebSite", name: site.name, url: SITE_URL }]
         : []),
     ],
   };

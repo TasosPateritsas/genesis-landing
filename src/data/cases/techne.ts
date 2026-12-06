@@ -36,8 +36,8 @@ export const techne: Project = {
   year: "2026",
   meta: {
     title: L(
-      "Techne: Architecture Studio Website, Athens | Genesis",
-      "Techne: site αρχιτεκτονικού γραφείου, Αθήνα | Genesis",
+      "Techne: Architecture Studio Website, Athens | Padsolv",
+      "Techne: site αρχιτεκτονικού γραφείου, Αθήνα | Padsolv",
     ),
     share: L("Architecture studio website, Athens", "site αρχιτεκτονικού γραφείου, Αθήνα"),
   },
