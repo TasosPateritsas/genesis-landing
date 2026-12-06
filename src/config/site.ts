@@ -13,8 +13,8 @@ const stats: readonly Stat[] = [
   { id: "inHouse", value: 100, suffix: "%" },
 ];
 
-/** Public site origin. Override with NEXT_PUBLIC_SITE_URL when the domain is final. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://genesis.studio";
+/** Public site origin. Override with NEXT_PUBLIC_SITE_URL for another deployment. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://padsolv.com";
 
 export const site = {
   name: "Genesis",

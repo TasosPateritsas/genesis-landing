@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "genesis-landing",
   "main": ".open-next/worker.js",
+  "workers_dev": true,
+  "routes": [{ "pattern": "padsolv.com", "custom_domain": true }],
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
