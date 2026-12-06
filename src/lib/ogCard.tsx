@@ -7,17 +7,20 @@ import type { Project } from "@/data/projects";
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-const latin = readFileSync(join(process.cwd(), "src/fonts/inter-latin-600.woff"));
-const greek = readFileSync(join(process.cwd(), "src/fonts/inter-greek-600.woff"));
-
 function fontData(file: Buffer) {
   return file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer;
 }
 
-const fonts = [
-  { name: "Inter", data: fontData(latin), weight: 600 as const, style: "normal" as const },
-  { name: "Inter", data: fontData(greek), weight: 600 as const, style: "normal" as const },
-];
+// Next.js also imports the image metadata when rendering pages on the Worker.
+function loadImageFonts() {
+  const latin = readFileSync(join(process.cwd(), "src/fonts/inter-latin-600.woff"));
+  const greek = readFileSync(join(process.cwd(), "src/fonts/inter-greek-600.woff"));
+
+  return [
+    { name: "Inter", data: fontData(latin), weight: 600 as const, style: "normal" as const },
+    { name: "Inter", data: fontData(greek), weight: 600 as const, style: "normal" as const },
+  ];
+}
 
 const background = {
   backgroundImage:
@@ -57,7 +60,7 @@ export function siteOgImage(line1: string, line2: string) {
         <div style={{ fontSize: 54, fontWeight: 600, color: "#0F6E56", letterSpacing: -1 }}>{line2}</div>
       </div>
     ),
-    { ...ogSize, fonts },
+    { ...ogSize, fonts: loadImageFonts() },
   );
 }
 
@@ -152,6 +155,6 @@ export function projectOgImage(project: Project, locale: Locale) {
         </div>
       </div>
     ),
-    { ...ogSize, fonts },
+    { ...ogSize, fonts: loadImageFonts() },
   );
 }
