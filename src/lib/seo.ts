@@ -17,10 +17,6 @@ const HOME = {
   },
 } as const;
 
-export function isProductionIndexable() {
-  return process.env.VERCEL_ENV === "production";
-}
-
 function titled(title: string): Metadata["title"] {
   if (title.startsWith("Padsolv —") || title.endsWith(" | Padsolv")) return { absolute: title };
   if (title.endsWith(" - Padsolv")) return title.slice(0, -" - Padsolv".length);
@@ -40,16 +36,12 @@ export async function buildPageMetadata({
   description: string;
   ogTitle?: string;
 }): Promise<Metadata> {
-  const indexable = isProductionIndexable();
   const canonical = localizePath(path, locale);
   const socialTitle = ogTitle ?? title;
 
   return {
     title: titled(title),
     description,
-    robots: indexable
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
     alternates: {
       canonical,
       languages: {

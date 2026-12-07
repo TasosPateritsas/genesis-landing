@@ -6,7 +6,7 @@ import { CursorFollower } from "@/components/CursorFollower";
 import { ScrollReset } from "@/components/ScrollReset";
 import { site } from "@/config/site";
 import { SITE_URL } from "@/lib/routes";
-import { isProductionIndexable } from "@/lib/seo";
+import { isProductionIndexable } from "@/lib/indexing";
 import "./globals.css";
 
 const inter = Inter({
@@ -23,15 +23,12 @@ const colorTokens = {
   "--g-light": site.colors.light,
 } as CSSProperties;
 
-export const metadata: Metadata = {
+const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: site.name,
     template: `%s | ${site.name}`,
   },
-  robots: isProductionIndexable()
-    ? { index: true, follow: true }
-    : { index: false, follow: false },
   applicationName: site.name,
   icons: {
     icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
@@ -40,6 +37,15 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   creator: site.name,
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const indexable = await isProductionIndexable();
+
+  return {
+    ...siteMetadata,
+    robots: { index: indexable, follow: indexable },
+  };
+}
 
 function organizationJsonLd(includeWebsite: boolean) {
   return {

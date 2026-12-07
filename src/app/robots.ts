@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/routes";
-import { isProductionIndexable } from "@/lib/seo";
+import { isProductionIndexable } from "@/lib/indexing";
 
-export default function robots(): MetadataRoute.Robots {
-  if (!isProductionIndexable()) {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  if (!(await isProductionIndexable())) {
     return {
       rules: {
         userAgent: "*",
@@ -13,10 +13,11 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      { userAgent: "*", allow: "/" },
+      { userAgent: "Google-Extended", allow: "/" },
+      { userAgent: ["GPTBot", "ClaudeBot"], disallow: "/" },
+    ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
