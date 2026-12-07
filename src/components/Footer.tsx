@@ -57,8 +57,8 @@ export function Footer({ variant = "light", className }: { variant?: FooterVaria
     >
       <div className="site-footer-inner site-footer-top">
         <div className="site-footer-brand">
-          <Link href={hrefFor("/")} className="site-footer-logo" aria-label={`${site.name} home`}>
-            <Logo tone={variant === "dark" ? "inverse" : "default"} />
+          <Link href={hrefFor("/")} className="site-footer-logo padsolv-logo" aria-label={`${site.name} Home`}>
+            <Logo />
           </Link>
           <p className="site-footer-location">{site.location[locale]}</p>
           <p className="site-footer-tagline">{t.footer.tagline}</p>

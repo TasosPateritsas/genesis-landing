@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import { HeaderLogo } from "@/components/HeaderLogo";
+import { Logo } from "@/components/Logo";
 import { site } from "@/config/site";
 import { useLocale, useLocalizedPath } from "@/i18n/LocaleProvider";
 import { contactHref } from "@/lib/contactHref";
@@ -100,7 +100,7 @@ export function Header({ variant = "light" }: { variant?: HeaderVariant }) {
       >
         <div className="site-header-bar">
           <Link href={hrefFor("/")} className="site-header-logo padsolv-logo" aria-label={`${site.name} Home`} onClick={closeMenu}>
-            <HeaderLogo />
+            <Logo />
           </Link>
 
           <nav className="site-header-nav" aria-label="Primary">
