@@ -33,6 +33,10 @@ export const metadata: Metadata = {
     ? { index: true, follow: true }
     : { index: false, follow: false },
   applicationName: site.name,
+  icons: {
+    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+  },
   authors: [{ name: site.name }],
   creator: site.name,
 };

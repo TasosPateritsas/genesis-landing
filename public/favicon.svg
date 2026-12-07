@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .ps-stem { stroke: #22302C; }
+    .ps-loop { stroke: #3F8A70; }
+    .ps-check { stroke: #8FCBB2; }
+    @media (prefers-color-scheme: dark) {
+      .ps-stem { stroke: #EAF1EE; }
+      .ps-loop { stroke: #5DB394; }
+      .ps-check { stroke: #BFE3D2; }
+    }
+  </style>
+  <path class="ps-stem" d="M 14 54 L 14 24" stroke="#22302C" stroke-width="10" stroke-linecap="round"/>
+  <path class="ps-loop" d="M 14 24 C 14 11, 38 11, 38 24 C 38 35, 24 37, 22 33" stroke="#3F8A70" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ps-check" d="M 22 33 L 34 45 L 54 21" stroke="#8FCBB2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

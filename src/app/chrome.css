@@ -50,6 +50,71 @@
   line-height: 1;
 }
 
+.padsolv-logo {
+  --ps-ink: #22302c;
+  --ps-green: #3f8a70;
+  --ps-mint: #8fcbb2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--ps-ink);
+  text-decoration: none;
+}
+
+.site-header[data-variant="dark"] .padsolv-logo {
+  --ps-ink: #eaf1ee;
+  --ps-green: #5db394;
+  --ps-mint: #bfe3d2;
+}
+
+.padsolv-mark {
+  width: auto;
+  height: 1.35em;
+  flex-shrink: 0;
+}
+
+.padsolv-word {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.padsolv-mark .ps-loop {
+  stroke: var(--ps-green);
+}
+
+.padsolv-mark .ps-check {
+  stroke: var(--ps-mint);
+}
+
+@keyframes padsolv-ribbon-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .padsolv-mark path {
+    stroke-dasharray: 100;
+  }
+
+  .padsolv-mark .ps-stem {
+    animation: padsolv-ribbon-draw 350ms ease-out both;
+  }
+
+  .padsolv-mark .ps-loop {
+    animation: padsolv-ribbon-draw 500ms ease-out 250ms both;
+  }
+
+  .padsolv-mark .ps-check {
+    animation: padsolv-ribbon-draw 450ms ease-out 650ms both;
+    transition: filter 180ms ease-out;
+  }
+}
+
+.site-header-logo:hover .ps-check {
+  filter: brightness(1.12);
+}
+
 .site-header-nav {
   display: none;
 }
