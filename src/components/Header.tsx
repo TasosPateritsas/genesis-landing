@@ -99,7 +99,7 @@ export function Header({ variant = "light" }: { variant?: HeaderVariant }) {
         data-cursor={dark ? "dark" : undefined}
       >
         <div className="site-header-bar">
-          <Link href={hrefFor("/")} className="site-header-logo" aria-label={`${site.name} home`} onClick={closeMenu}>
+          <Link href={hrefFor("/")} className="site-header-logo padsolv-logo" aria-label={`${site.name} Home`} onClick={closeMenu}>
             <HeaderLogo />
           </Link>
 

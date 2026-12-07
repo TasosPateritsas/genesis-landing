@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <style>
-    .ps-stem { stroke: #22302C; }
-    .ps-loop { stroke: #3F8A70; }
-    .ps-check { stroke: #8FCBB2; }
+    .stem { stroke: #22302C; }
+    .loop { stroke: #3F8A70; }
+    .check { stroke: #8FCBB2; }
     @media (prefers-color-scheme: dark) {
-      .ps-stem { stroke: #EAF1EE; }
-      .ps-loop { stroke: #5DB394; }
-      .ps-check { stroke: #BFE3D2; }
+      .stem { stroke: #EAF1EE; }
+      .loop { stroke: #5DB394; }
+      .check { stroke: #BFE3D2; }
     }
   </style>
-  <path class="ps-stem" d="M 14 54 L 14 24" stroke="#22302C" stroke-width="10" stroke-linecap="round"/>
-  <path class="ps-loop" d="M 14 24 C 14 11, 38 11, 38 24 C 38 35, 24 37, 22 33" stroke="#3F8A70" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ps-check" d="M 22 33 L 34 45 L 54 21" stroke="#8FCBB2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="stem" d="M 15 52 L 15 23" stroke-width="8" stroke-linecap="round"/>
+  <path class="loop" d="M 15 23 C 15 11.5, 29 11.5, 29 22 C 29 28.5, 23.5 32.5, 23.5 37 C 23.5 39.5, 26.5 42.5, 30.5 46.5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="check" d="M 30.5 46.5 L 49 26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

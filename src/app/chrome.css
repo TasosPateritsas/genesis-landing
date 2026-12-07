@@ -45,20 +45,20 @@
   padding-inline: var(--layout-chrome-pad);
 }
 
-.site-header-logo {
-  font-size: 26px;
-  line-height: 1;
-}
-
 .padsolv-logo {
   --ps-ink: #22302c;
   --ps-green: #3f8a70;
   --ps-mint: #8fcbb2;
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.42em;
   color: var(--ps-ink);
   text-decoration: none;
+  font-family: var(--font-inter), Inter, system-ui, -apple-system, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .site-header[data-variant="dark"] .padsolv-logo {
@@ -70,13 +70,24 @@
 .padsolv-mark {
   width: auto;
   height: 1.35em;
+  overflow: visible;
   flex-shrink: 0;
 }
 
-.padsolv-word {
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+.padsolv-word-accent {
+  color: var(--ps-green);
+}
+
+.padsolv-mark path {
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.padsolv-mark .ps-stem {
+  stroke: var(--ps-ink);
 }
 
 .padsolv-mark .ps-loop {
@@ -87,32 +98,31 @@
   stroke: var(--ps-mint);
 }
 
-@keyframes padsolv-ribbon-draw {
-  from { stroke-dashoffset: 100; }
+@keyframes ps-draw {
   to { stroke-dashoffset: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .padsolv-mark path {
-    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
   }
 
   .padsolv-mark .ps-stem {
-    animation: padsolv-ribbon-draw 350ms ease-out both;
+    animation: ps-draw 350ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   }
 
   .padsolv-mark .ps-loop {
-    animation: padsolv-ribbon-draw 500ms ease-out 250ms both;
+    animation: ps-draw 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 220ms forwards;
   }
 
   .padsolv-mark .ps-check {
-    animation: padsolv-ribbon-draw 450ms ease-out 650ms both;
-    transition: filter 180ms ease-out;
+    animation: ps-draw 450ms cubic-bezier(0.2, 0.8, 0.2, 1) 580ms forwards;
+    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-}
 
-.site-header-logo:hover .ps-check {
-  filter: brightness(1.12);
+  .padsolv-logo:hover .ps-check {
+    transform: translate(1.5px, -1.5px);
+  }
 }
 
 .site-header-nav {
@@ -652,7 +662,6 @@
 
   .site-header-logo {
     justify-self: start;
-    font-size: 30px;
   }
 
   .site-header-nav {
