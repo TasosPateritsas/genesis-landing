@@ -1,3 +1,5 @@
+import { teamMembers } from "@/data/team";
+
 export type StatId = "engineers" | "projects" | "years" | "inHouse";
 
 export type Stat = {
@@ -5,6 +7,8 @@ export type Stat = {
   value: number;
   suffix: "" | "+" | "%";
 };
+
+const despoinaPhone = teamMembers.find((member) => member.id === "despoina")?.phone ?? "";
 
 const stats: readonly Stat[] = [
   { id: "engineers", value: 3, suffix: "" },
@@ -21,8 +25,8 @@ export const site = {
   url: SITE_URL,
   email: "info@padsolv.com",
   /** E.164 number. Falls back to the placeholder display until this is set. */
-  phone: null as string | null,
-  phoneDisplay: "+30 69X XXX XXXX",
+  /** Main line: Despoina's number (single source in data/team.ts). */
+  phoneDisplay: despoinaPhone,
   founders: ["Despoina Ntolka", "Pantelis Karamailis", "Anastasis Pateritsas"] as const,
   location: { en: "Athens, Greece", el: "Αθήνα, Ελλάδα" },
   colors: {
@@ -67,4 +71,4 @@ export const site = {
   },
 } as const;
 
-export const phoneHref = `tel:${(site.phone ?? site.phoneDisplay).replace(/\s+/g, "")}`;
+export const phoneHref = `tel:${site.phoneDisplay.replace(/\s+/g, "")}`;

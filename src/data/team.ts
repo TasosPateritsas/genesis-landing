@@ -23,6 +23,8 @@ export type TeamMember = {
   linkedin: string;
   /** Public @padsolv.com address. Forwarding to personal inboxes is set up at the mail provider, not here. */
   email: string;
+  /** Direct mobile number, shown with spaces. */
+  phone: string;
   /** Round avatar fallback, used until photo is set. */
   avatarBg: string;
   /** Filled in after the photoshoot. null keeps the initials placeholder. */
@@ -73,6 +75,7 @@ export const teamMembers: readonly TeamMember[] = [
     github: "https://github.com/dntolka",
     linkedin: "https://www.linkedin.com/in/ntolka",
     email: "dntolka@padsolv.com",
+    phone: "+30 693 783 2841",
     avatarBg: "#EEF5F2",
     photo: null,
     photoCasual: null,
@@ -115,6 +118,7 @@ export const teamMembers: readonly TeamMember[] = [
     github: "https://github.com/pkaramailis",
     linkedin: "https://www.linkedin.com/in/panteliskaramailis",
     email: "pkaramailis@padsolv.com",
+    phone: "+30 698 502 2233",
     avatarBg: "#DDEDE6",
     photo: null,
     photoCasual: null,
@@ -157,11 +161,20 @@ export const teamMembers: readonly TeamMember[] = [
     github: "https://github.com/TasosPateritsas",
     linkedin: "https://www.linkedin.com/in/anastassis-pateritsas",
     email: "apateritsas@padsolv.com",
+    phone: "+30 697 571 1493",
     avatarBg: "#CBE3D8",
     photo: null,
     photoCasual: null,
   },
 ];
+
+export function phoneHref(phone: string) {
+  return `tel:${phone.replace(/\s+/g, "")}`;
+}
+
+export function phoneLabel(name: string, locale: Locale) {
+  return locale === "el" ? `Κλήση: ${name}` : `Call ${name}`;
+}
 
 export function emailLabel(name: string, locale: Locale) {
   return locale === "el" ? `Στείλε email: ${name}` : `Email ${name}`;

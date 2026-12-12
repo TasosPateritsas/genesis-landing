@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { teamIntroCopy, teamProfiles, type TeamProfileCopy } from "@/data/teamPage";
-import { Mail } from "lucide-react";
-import { emailLabel, socialLabel, teamMembers, type TeamMember } from "@/data/team";
+import { Mail, Phone } from "lucide-react";
+import { emailLabel, phoneHref, phoneLabel, socialLabel, teamMembers, type TeamMember } from "@/data/team";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { revealDelay, useReveal } from "@/lib/reveal";
 
@@ -113,6 +113,14 @@ function ProfileCard({ profile, mirrored }: { profile: TeamProfileCopy; mirrored
             title={member.email}
           >
             <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+          </a>
+          <a
+            href={phoneHref(member.phone)}
+            className="team-profile-social"
+            aria-label={phoneLabel(profile.name[locale], locale)}
+            title={member.phone}
+          >
+            <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden />
           </a>
         </div>
       </div>

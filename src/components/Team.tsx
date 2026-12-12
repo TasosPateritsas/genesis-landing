@@ -5,8 +5,8 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useLocale, useLocalizedPath } from "@/i18n/LocaleProvider";
 import { revealDelay, useReveal } from "@/lib/reveal";
-import { Mail } from "lucide-react";
-import { emailLabel, socialLabel, teamMembers } from "@/data/team";
+import { Mail, Phone } from "lucide-react";
+import { emailLabel, phoneHref, phoneLabel, socialLabel, teamMembers } from "@/data/team";
 
 function GitHubIcon() {
   return (
@@ -113,6 +113,14 @@ export function Team() {
                 title={member.email}
               >
                 <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+              </a>
+              <a
+                href={phoneHref(member.phone)}
+                className="team-social"
+                aria-label={phoneLabel(member.name, locale)}
+                title={member.phone}
+              >
+                <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden />
               </a>
             </div>
           </article>
