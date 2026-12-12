@@ -1,6 +1,6 @@
 import { ogContentType, ogSize, siteOgImage } from "@/lib/ogCard";
 
-export const alt = "Padsolv — Three engineers. One agency.";
+export const alt = "PADsolv — Three engineers. One agency.";
 export const size = ogSize;
 export const contentType = ogContentType;
 

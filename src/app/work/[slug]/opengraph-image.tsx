@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
 import { ogContentType, ogSize, projectOgImage } from "@/lib/ogCard";
 
-export const alt = "Padsolv project preview";
+export const alt = "PADsolv project preview";
 export const size = ogSize;
 export const contentType = ogContentType;
 

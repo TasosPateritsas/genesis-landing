@@ -31,8 +31,8 @@ export const baumann: Project = {
   ),
   meta: {
     title: L(
-      "Dr. Baumann Hellas: Skincare Eshop | Padsolv",
-      "Dr. Baumann Hellas: eshop καλλυντικών | Padsolv",
+      "Dr. Baumann Hellas: Skincare Eshop | PADsolv",
+      "Dr. Baumann Hellas: eshop καλλυντικών | PADsolv",
     ),
     description: L(
       "The Greek eshop for Dr. Baumann bionomic skincare — five product lines, shopping by skin need, and checkout by card, PayPal or bank transfer.",

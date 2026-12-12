@@ -33,8 +33,8 @@ export const vasileiadis: Project = {
   ),
   meta: {
     title: L(
-      "Vasileiadis Drain Cleaning: 24/7 Website, Attica | Padsolv",
-      "Αποφράξεις Βασιλειάδης: site 24/7, Αττική | Padsolv",
+      "Vasileiadis Drain Cleaning: 24/7 Website, Attica | PADsolv",
+      "Αποφράξεις Βασιλειάδης: site 24/7, Αττική | PADsolv",
     ),
     description: L(
       "A 24/7 drain-clearing site for all of Attica, in Greek, English and Russian, with the right phone number for the time of day on every page.",

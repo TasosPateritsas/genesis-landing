@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale: Locale = headerStore.get("x-locale") === "el" ? "el" : "en";
   return {
     title: {
-      absolute: locale === "el" ? "Η σελίδα δεν βρέθηκε | Padsolv" : "Page not found | Padsolv",
+      absolute: locale === "el" ? "Η σελίδα δεν βρέθηκε | PADsolv" : "Page not found | PADsolv",
     },
     robots: { index: false, follow: false },
   };

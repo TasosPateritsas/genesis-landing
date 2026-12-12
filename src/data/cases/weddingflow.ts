@@ -374,14 +374,14 @@ export const weddingflow: Project = {
     "Ένα marketplace γάμου τριών πλευρών — σχεδιασμένο και χτισμένο από εμάς, από την πρώτη αναζήτηση χώρου ως το πλάνο τραπεζιών.",
   ),
   meta: {
-    title: L("Weddingflow: Wedding Marketplace | Padsolv", "Weddingflow: marketplace γάμου | Padsolv"),
+    title: L("Weddingflow: Wedding Marketplace | PADsolv", "Weddingflow: marketplace γάμου | PADsolv"),
     description: L(
       "A three-sided wedding marketplace for couples, venues and wedding pros — designed and built in-house, launching in June 2027.",
       "Ένα marketplace γάμου τριών πλευρών για ζευγάρια, χώρους και επαγγελματίες — σχεδιασμένο και χτισμένο από εμάς, με κυκλοφορία τον Ιούνιο 2027.",
     ),
     share: L("Wedding marketplace", "Marketplace γάμου"),
   },
-  client: L("Weddingflow · a Padsolv product", "Weddingflow · προϊόν της Padsolv"),
+  client: L("Weddingflow · a PADsolv product", "Weddingflow · προϊόν της PADsolv"),
   services: L("Strategy · Design · Development", "Στρατηγική · Σχεδιασμός · Ανάπτυξη"),
   year: "2026",
   storyTitle: L("Your wedding, from one place.", "Ο γάμος σας, από ένα σημείο."),

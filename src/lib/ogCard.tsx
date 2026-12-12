@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { BrandMark } from "@/components/Logo";
 import { site } from "@/config/site";
 import type { Locale } from "@/data/content";
 import type { Project } from "@/data/projects";
@@ -17,11 +16,31 @@ function fontData(file: Buffer) {
 function loadImageFonts() {
   const latin = readFileSync(join(process.cwd(), "src/fonts/inter-latin-600.woff"));
   const greek = readFileSync(join(process.cwd(), "src/fonts/inter-greek-600.woff"));
+  const mono = readFileSync(join(process.cwd(), "src/fonts/jetbrains-mono-latin-600.woff"));
 
   return [
     { name: "Inter", data: fontData(latin), weight: 600 as const, style: "normal" as const },
     { name: "Inter", data: fontData(greek), weight: 600 as const, style: "normal" as const },
+    { name: "JetBrains Mono", data: fontData(mono), weight: 600 as const, style: "normal" as const },
   ];
+}
+
+const monoFamily = "JetBrains Mono";
+
+function Wordmark({ size, ink, accent, cursor, full = true }: {
+  size: number;
+  ink: string;
+  accent: string;
+  cursor: string;
+  full?: boolean;
+}) {
+  return (
+    <div style={{ display: "flex", fontFamily: monoFamily, fontSize: size, fontWeight: 600, letterSpacing: -size * 0.02, lineHeight: 1 }}>
+      <span style={{ color: ink }}>pad</span>
+      {full ? <span style={{ color: accent }}>solv</span> : null}
+      <span style={{ color: cursor }}>_</span>
+    </div>
+  );
 }
 
 const background = {
@@ -50,10 +69,7 @@ export function siteOgImage(line1: string, line2: string) {
           ...background,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 76, fontWeight: 600, color: site.colors.dark, letterSpacing: -3 }}>
-          <BrandMark size={70} color={site.colors.brand} />
-          {site.name}
-        </div>
+        <Wordmark size={84} ink="#15201C" accent="#2F6E58" cursor="#2F6E58" />
         <div style={{ fontSize: 54, fontWeight: 600, color: "#14181A", marginTop: 28, letterSpacing: -1 }}>{line1}</div>
         <div style={{ fontSize: 54, fontWeight: 600, color: "#0F6E56", letterSpacing: -1 }}>{line2}</div>
       </div>
@@ -145,7 +161,7 @@ export function projectOgImage(project: Project, locale: Locale) {
               background: site.colors.dark,
             }}
           >
-            <BrandMark size={40} color={site.colors.mint} />
+            <Wordmark size={21} ink="#F4F8F5" accent={site.colors.mint} cursor={site.colors.mint} full={false} />
           </div>
         </div>
       </div>

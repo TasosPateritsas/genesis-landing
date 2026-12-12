@@ -6,20 +6,20 @@ import { localizePath, type PublicPath } from "@/lib/routes";
 
 const HOME = {
   en: {
-    title: "Padsolv — Software Agency in Athens | Websites, Apps & AI",
+    title: "PADsolv — Software Agency in Athens | Websites, Apps & AI",
     description:
       "Three engineers in Athens building websites, eshops, apps, AI agents and AI workflows — and running the tech behind them as your in-house team.",
   },
   el: {
-    title: "Padsolv — Κατασκευή ιστοσελίδων, εφαρμογών & AI | Αθήνα",
+    title: "PADsolv — Κατασκευή ιστοσελίδων, εφαρμογών & AI | Αθήνα",
     description:
       "Κατασκευή ιστοσελίδων, eshop, εφαρμογών και AI agents στην Αθήνα. Τρεις μηχανικοί που χτίζουν και υποστηρίζουν το προϊόν σας σαν in-house ομάδα.",
   },
 } as const;
 
 function titled(title: string): Metadata["title"] {
-  if (title.startsWith("Padsolv —") || title.endsWith(" | Padsolv")) return { absolute: title };
-  if (title.endsWith(" - Padsolv")) return title.slice(0, -" - Padsolv".length);
+  if (title.startsWith("PADsolv —") || title.endsWith(" | PADsolv")) return { absolute: title };
+  if (title.endsWith(" - PADsolv")) return title.slice(0, -" - PADsolv".length);
   return title;
 }
 
@@ -107,7 +107,7 @@ export function projectMetadata(locale: Locale, project: Project) {
   return buildPageMetadata({
     locale,
     path: `/work/${project.slug}` as PublicPath,
-    title: meta?.title[locale] ?? `${project.name[locale]} - Padsolv`,
+    title: meta?.title[locale] ?? `${project.name[locale]} - PADsolv`,
     description: meta?.description?.[locale] ?? project.intro[locale],
   });
 }

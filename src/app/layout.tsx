@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import type { CSSProperties } from "react";
 import { CursorFollower } from "@/components/CursorFollower";
@@ -13,6 +14,13 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "greek"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrains-mono-latin-600.woff2",
+  variable: "--font-logo-mono",
+  weight: "600",
   display: "swap",
 });
 
@@ -96,7 +104,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const isHome = pathname === "/" || pathname === "/el";
 
   return (
-    <html lang={locale} className={`${inter.variable} h-full`} style={colorTokens} data-scroll-behavior="smooth">
+    <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable} h-full`} style={colorTokens} data-scroll-behavior="smooth">
       <body className="min-h-full font-sans antialiased">
         <script
           type="application/ld+json"

@@ -317,9 +317,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       directLabel: "Prefer to reach us directly by email or phone?",
     },
     contactPage: {
-      metaTitle: "Contact: Get a Quote or Book a Call | Padsolv",
+      metaTitle: "Contact: Get a Quote or Book a Call | PADsolv",
       metaDescription:
-        "Send us a message or book an intro call with Padsolv. App development, AI agents, automations and websites for startups. Based in Athens, working worldwide.",
+        "Send us a message or book an intro call with PADsolv. App development, AI agents, automations and websites for startups. Based in Athens, working worldwide.",
       hero: {
         titleLines: ["Let's build something", "great, together!"],
         intro:
@@ -397,7 +397,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         ],
       },
       band: {
-        slidesLabel: "Facts about Padsolv",
+        slidesLabel: "Facts about PADsolv",
         slideLabel: "Show fact {index}",
       },
     },
@@ -426,17 +426,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     backToTop: "Back to top",
     teamPage: {
-      breadcrumb: "Padsolv › Team",
+      breadcrumb: "PADsolv › Team",
       titleLead: "The people behind ",
       titleAccent: "the code.",
       subtext:
         "Three engineers, no account managers, no outsourcing. The people you meet on the first call are the people who build your product.",
       people: "Despoina, Pantelis & Anastasis · Athens",
-      metaTitle: "Meet the Team: Software Engineers in Athens | Padsolv",
+      metaTitle: "Meet the Team: Software Engineers in Athens | PADsolv",
       metaDescription:
-        "Meet Despoina, Pantelis and Anastasis, the engineers behind Padsolv, a software development agency in Athens. Design, code and launch, with no outsourcing.",
-      ogTitle: "Meet the Team: Software Engineers in Athens | Padsolv",
-      imageAlt: "The Padsolv team: Despoina, Pantelis and Anastasis",
+        "Meet Despoina, Pantelis and Anastasis, the engineers behind PADsolv, a software development agency in Athens. Design, code and launch, with no outsourcing.",
+      ogTitle: "Meet the Team: Software Engineers in Athens | PADsolv",
+      imageAlt: "The PADsolv team: Despoina, Pantelis and Anastasis",
     },
     footer: {
       tagline: "Websites, apps and AI — designed, built and run by three engineers.",
@@ -459,7 +459,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       privacy: {
         title: "Privacy Policy",
         description:
-          "How Padsolv handles the name and email you send through the contact form, and the rights you have over that data.",
+          "How PADsolv handles the name and email you send through the contact form, and the rights you have over that data.",
         sections: [
           {
             heading: "Who is responsible",
@@ -485,7 +485,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       },
       cookies: {
         title: "Cookie Policy",
-        description: "Which cookies Padsolv uses today, and why.",
+        description: "Which cookies PADsolv uses today, and why.",
         sections: [
           {
             heading: "What we use today",
@@ -507,7 +507,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Websites, eshops and booking sites — live and working.",
       titleLines: ["Websites, eshops and booking", "sites — live and working."],
       subtitle: "Real businesses that run on what we built — every site here is live and in use.",
-      metaTitle: "Work: Websites, Eshops & Booking Sites | Padsolv",
+      metaTitle: "Work: Websites, Eshops & Booking Sites | PADsolv",
       metaDescription:
         "Websites, eshops and booking sites we designed and built for real businesses, like Salty Boat Trips, Dr. Baumann and Techne. All live and in use.",
       viewProject: "View project",
@@ -537,7 +537,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
       subtitle:
         "App development, AI agents, workflow automation, and websites & eshops — all under one roof.",
-      metaTitle: "Services: Apps, AI Agents & Websites | Padsolv",
+      metaTitle: "Services: Apps, AI Agents & Websites | PADsolv",
       metaDescription:
         "Custom app development, AI agents, AI workflow automation, websites and eshops for startups and small businesses. Based in Athens, working worldwide.",
       divider: "Services",
@@ -725,7 +725,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       directLabel: "Προτιμάτε κατευθείαν email ή κινητό;",
     },
     contactPage: {
-      metaTitle: "Επικοινωνία: προσφορά ή ραντεβού | Padsolv",
+      metaTitle: "Επικοινωνία: προσφορά ή ραντεβού | PADsolv",
       metaDescription:
         "Στείλτε μας μήνυμα ή κλείστε ραντεβού γνωριμίας. Ανάπτυξη εφαρμογών, AI agents, αυτοματισμοί και κατασκευή ιστοσελίδων, με έδρα την Αθήνα.",
       hero: {
@@ -805,7 +805,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         ],
       },
       band: {
-        slidesLabel: "Στοιχεία για την Padsolv",
+        slidesLabel: "Στοιχεία για την PADsolv",
         slideLabel: "Δείτε το στοιχείο {index}",
       },
     },
@@ -834,17 +834,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     backToTop: "Επιστροφή στην κορυφή",
     teamPage: {
-      breadcrumb: "Padsolv › Ομάδα",
+      breadcrumb: "PADsolv › Ομάδα",
       titleLead: "Οι άνθρωποι πίσω από ",
       titleAccent: "τον κώδικα.",
       subtext:
         "Τρεις μηχανικοί, χωρίς account managers, χωρίς outsourcing. Οι άνθρωποι που γνωρίζετε στην αρχική συνάντηση είναι αυτοί που χτίζουν το προϊόν σας.",
       people: "Δέσποινα, Παντελής & Αναστάσης · Αθήνα",
-      metaTitle: "Η ομάδα: μηχανικοί λογισμικού στην Αθήνα | Padsolv",
+      metaTitle: "Η ομάδα: μηχανικοί λογισμικού στην Αθήνα | PADsolv",
       metaDescription:
-        "Γνωρίστε τη Δέσποινα, τον Παντελή και τον Αναστάση, τους μηχανικούς της Padsolv, agency λογισμικού. Σχεδιασμός, κώδικας και launch, χωρίς outsourcing.",
-      ogTitle: "Η ομάδα: μηχανικοί λογισμικού στην Αθήνα | Padsolv",
-      imageAlt: "Η ομάδα της Padsolv: Δέσποινα, Παντελής και Αναστάσης",
+        "Γνωρίστε τη Δέσποινα, τον Παντελή και τον Αναστάση, τους μηχανικούς της PADsolv, agency λογισμικού. Σχεδιασμός, κώδικας και launch, χωρίς outsourcing.",
+      ogTitle: "Η ομάδα: μηχανικοί λογισμικού στην Αθήνα | PADsolv",
+      imageAlt: "Η ομάδα της PADsolv: Δέσποινα, Παντελής και Αναστάσης",
     },
     footer: {
       tagline:
@@ -868,7 +868,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       privacy: {
         title: "Πολιτική απορρήτου",
         description:
-          "Πώς η Padsolv χειρίζεται το όνομα και το email που στέλνετε μέσω της φόρμας επικοινωνίας, και ποια δικαιώματα έχετε πάνω σε αυτά τα δεδομένα.",
+          "Πώς η PADsolv χειρίζεται το όνομα και το email που στέλνετε μέσω της φόρμας επικοινωνίας, και ποια δικαιώματα έχετε πάνω σε αυτά τα δεδομένα.",
         sections: [
           {
             heading: "Ποιοι είναι υπεύθυνοι",
@@ -894,7 +894,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       },
       cookies: {
         title: "Πολιτική cookies",
-        description: "Ποια cookies χρησιμοποιεί σήμερα η Padsolv και γιατί.",
+        description: "Ποια cookies χρησιμοποιεί σήμερα η PADsolv και γιατί.",
         sections: [
           {
             heading: "Τι χρησιμοποιούμε σήμερα",
@@ -916,7 +916,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Websites, eshops και booking sites — live και σε λειτουργία.",
       titleLines: ["Websites, eshops και booking", "sites — live και σε λειτουργία."],
       subtitle: "Sites που φτιάξαμε για πραγματικές επιχειρήσεις — όλα είναι live και σε χρήση σήμερα.",
-      metaTitle: "Έργα: websites, eshops και booking sites | Padsolv",
+      metaTitle: "Έργα: websites, eshops και booking sites | PADsolv",
       metaDescription:
         "Websites, eshops και booking sites που σχεδιάσαμε και φτιάξαμε για πραγματικές επιχειρήσεις, όπως Salty Boat Trips, Dr. Baumann και Techne. Όλα live.",
       viewProject: "Δείτε το έργο",
@@ -946,7 +946,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
       subtitle:
         "Ανάπτυξη εφαρμογών, AI agents, αυτοματισμοί και websites & eshops — όλα σε ένα μέρος.",
-      metaTitle: "Υπηρεσίες: εφαρμογές, AI agents & websites | Padsolv",
+      metaTitle: "Υπηρεσίες: εφαρμογές, AI agents & websites | PADsolv",
       metaDescription:
         "Ανάπτυξη εφαρμογών, AI agents, αυτοματισμοί, κατασκευή ιστοσελίδων και eshop για startups και μικρές επιχειρήσεις. Με έδρα την Αθήνα, για πελάτες παντού.",
       divider: "Υπηρεσίες",

@@ -177,7 +177,7 @@ export const storyTitle: SideTitle = {
 export const storyCommits = [
   { year: "2018", type: "merge", message: "three ECE students meet at TUC, Chania" },
   { year: "2022", type: "feat", message: "first projects together" },
-  { year: "2026", type: "init", message: "Padsolv launches in Athens" },
+  { year: "2026", type: "init", message: "PADsolv launches in Athens" },
   { year: "next", type: "feat", message: "your project →", href: "/contact" },
 ] as const;
 

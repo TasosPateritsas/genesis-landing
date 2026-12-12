@@ -32,7 +32,7 @@ function CommitCopy({
 
 function DesktopGraph({ locale }: { locale: Locale }) {
   return (
-    <svg className="team-story-desktop" viewBox="0 0 1120 320" role="img" aria-label="Padsolv timeline">
+    <svg className="team-story-desktop" viewBox="0 0 1120 320" role="img" aria-label="PADsolv timeline">
       <text className="team-story-branch is-despoina" x="20" y="32">
         despoina
       </text>
@@ -76,7 +76,7 @@ function DesktopGraph({ locale }: { locale: Locale }) {
 
 function MobileGraph({ locale }: { locale: Locale }) {
   return (
-    <svg className="team-story-mobile" viewBox="0 0 400 640" role="img" aria-label="Padsolv timeline">
+    <svg className="team-story-mobile" viewBox="0 0 400 640" role="img" aria-label="PADsolv timeline">
       <text className="team-story-branch is-despoina" x="18" y="20">
         despoina
       </text>

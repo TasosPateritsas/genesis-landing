@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
 import { ogContentType, ogSize, projectOgImage } from "@/lib/ogCard";
 
-export const alt = "Προεπισκόπηση έργου της Padsolv";
+export const alt = "Προεπισκόπηση έργου της PADsolv";
 export const size = ogSize;
 export const contentType = ogContentType;
 

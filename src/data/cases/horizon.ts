@@ -33,8 +33,8 @@ export const horizon: Project = {
   ),
   meta: {
     title: L(
-      "Horizon Realty: Short-Stay Booking Site, Chalkida | Padsolv",
-      "Horizon Realty: κρατήσεις καταλυμάτων, Χαλκίδα | Padsolv",
+      "Horizon Realty: Short-Stay Booking Site, Chalkida | PADsolv",
+      "Horizon Realty: κρατήσεις καταλυμάτων, Χαλκίδα | PADsolv",
     ),
     description: L(
       "A booking site for boutique short-term stays in Chalkida. Guests book direct on WhatsApp, up to 10% below the platforms, with no service fees.",
