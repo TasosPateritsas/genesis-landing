@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { teamIntroCopy, teamProfiles, type TeamProfileCopy } from "@/data/teamPage";
-import { socialLabel, teamMembers, type TeamMember } from "@/data/team";
+import { Mail } from "lucide-react";
+import { emailLabel, socialLabel, teamMembers, type TeamMember } from "@/data/team";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { revealDelay, useReveal } from "@/lib/reveal";
 
@@ -104,6 +105,14 @@ function ProfileCard({ profile, mirrored }: { profile: TeamProfileCopy; mirrored
             aria-label={socialLabel(profile.name[locale], "LinkedIn", locale)}
           >
             <LinkedInIcon />
+          </a>
+          <a
+            href={`mailto:${member.email}`}
+            className="team-profile-social"
+            aria-label={emailLabel(profile.name[locale], locale)}
+            title={member.email}
+          >
+            <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden />
           </a>
         </div>
       </div>

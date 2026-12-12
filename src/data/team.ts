@@ -21,6 +21,8 @@ export type TeamMember = {
   chips: Record<Locale, readonly string[]>;
   github: string;
   linkedin: string;
+  /** Public @padsolv.com address. Forwarding to personal inboxes is set up at the mail provider, not here. */
+  email: string;
   /** Round avatar fallback, used until photo is set. */
   avatarBg: string;
   /** Filled in after the photoshoot. null keeps the initials placeholder. */
@@ -70,6 +72,7 @@ export const teamMembers: readonly TeamMember[] = [
     },
     github: "https://github.com/dntolka",
     linkedin: "https://www.linkedin.com/in/ntolka",
+    email: "dntolka@padsolv.com",
     avatarBg: "#EEF5F2",
     photo: null,
     photoCasual: null,
@@ -111,6 +114,7 @@ export const teamMembers: readonly TeamMember[] = [
     },
     github: "https://github.com/pkaramailis",
     linkedin: "https://www.linkedin.com/in/panteliskaramailis",
+    email: "pkaramailis@padsolv.com",
     avatarBg: "#DDEDE6",
     photo: null,
     photoCasual: null,
@@ -152,11 +156,16 @@ export const teamMembers: readonly TeamMember[] = [
     },
     github: "https://github.com/TasosPateritsas",
     linkedin: "https://www.linkedin.com/in/anastassis-pateritsas",
+    email: "apateritsas@padsolv.com",
     avatarBg: "#CBE3D8",
     photo: null,
     photoCasual: null,
   },
 ];
+
+export function emailLabel(name: string, locale: Locale) {
+  return locale === "el" ? `Στείλε email: ${name}` : `Email ${name}`;
+}
 
 export function socialLabel(name: string, network: "GitHub" | "LinkedIn", locale: Locale) {
   return locale === "el" ? `${name} στο ${network}` : `${name} on ${network}`;

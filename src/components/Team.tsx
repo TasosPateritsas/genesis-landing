@@ -5,7 +5,8 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useLocale, useLocalizedPath } from "@/i18n/LocaleProvider";
 import { revealDelay, useReveal } from "@/lib/reveal";
-import { socialLabel, teamMembers } from "@/data/team";
+import { Mail } from "lucide-react";
+import { emailLabel, socialLabel, teamMembers } from "@/data/team";
 
 function GitHubIcon() {
   return (
@@ -104,6 +105,14 @@ export function Team() {
                 aria-label={socialLabel(member.name, "LinkedIn", locale)}
               >
                 <LinkedInIcon />
+              </a>
+              <a
+                href={`mailto:${member.email}`}
+                className="team-social"
+                aria-label={emailLabel(member.name, locale)}
+                title={member.email}
+              >
+                <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden />
               </a>
             </div>
           </article>

@@ -33,6 +33,7 @@ export function TeamHero() {
         name: member.name,
         jobTitle: member.jobTitle[locale],
         worksFor: { "@id": `${SITE_URL}/#org` },
+        email: member.email,
         sameAs: [member.github, member.linkedin],
         ...(member.photo ? { image: absoluteUrl(member.photo) } : {}),
       })),
