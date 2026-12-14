@@ -3,7 +3,8 @@
 import { Calendar, Mail, Phone, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, type MouseEvent, type Ref } from "react";
 import { ContactForm } from "@/components/ContactForm";
-import { phoneHref, site } from "@/config/site";
+import { mainPhones, site } from "@/config/site";
+import { phoneHref } from "@/data/team";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { openCalendlyPopup } from "@/lib/calendly";
 import { fill } from "@/lib/fill";
@@ -125,13 +126,23 @@ export function ContactWays() {
               />
             </div>
             <div className="gx-up ways-cell" style={cardDelay(3)}>
-              <WayCard
-                icon={Phone}
-                title={ways.phone.title}
-                body={ways.phone.body}
-                link={site.phoneDisplay}
-                href={phoneHref}
-              />
+              <div className="ways-card">
+                <Phone className="ways-card-icon" size={22} strokeWidth={1.6} aria-hidden />
+                <h3 className="ways-card-title">{ways.phone.title}</h3>
+                <p className="ways-card-body">{ways.phone.body}</p>
+                <ul className="ways-phone-list">
+                  {mainPhones.map((member) => (
+                    <li key={member.id}>
+                      <a href={phoneHref(member.phone)} className="ways-card-link">
+                        <span className="ways-card-link-text">{member.phone}</span>
+                        <span className="cta-arrow" aria-hidden>
+                          →
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

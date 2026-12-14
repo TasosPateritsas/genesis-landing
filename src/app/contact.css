@@ -156,6 +156,17 @@
   font-weight: 600;
 }
 
+.ways-phone-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways-phone-list .ways-card-link {
+  margin-top: 10px;
+  text-decoration: none;
+}
+
 .ways-form-card .ways-card-body {
   margin-bottom: 20px;
 }

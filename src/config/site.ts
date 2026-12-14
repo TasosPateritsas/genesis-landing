@@ -8,7 +8,11 @@ export type Stat = {
   suffix: "" | "+" | "%";
 };
 
-const despoinaPhone = teamMembers.find((member) => member.id === "despoina")?.phone ?? "";
+/** Main mobile lines shown in the footer and contact sections: Despoina first, then Pantelis. Numbers live in data/team.ts. */
+export const mainPhones = (["despoina", "pantelis"] as const).flatMap((id) => {
+  const member = teamMembers.find((candidate) => candidate.id === id);
+  return member ? [member] : [];
+});
 
 const stats: readonly Stat[] = [
   { id: "engineers", value: 3, suffix: "" },
@@ -24,9 +28,6 @@ export const site = {
   name: "PADsolv",
   url: SITE_URL,
   email: "info@padsolv.com",
-  /** E.164 number. Falls back to the placeholder display until this is set. */
-  /** Main line: Despoina's number (single source in data/team.ts). */
-  phoneDisplay: despoinaPhone,
   founders: ["Despoina Ntolka", "Pantelis Karamailis", "Anastasis Pateritsas"] as const,
   location: { en: "Athens, Greece", el: "Αθήνα, Ελλάδα" },
   colors: {
@@ -70,5 +71,3 @@ export const site = {
     ],
   },
 } as const;
-
-export const phoneHref = `tel:${site.phoneDisplay.replace(/\s+/g, "")}`;

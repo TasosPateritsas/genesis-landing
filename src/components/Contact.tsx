@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
-import { phoneHref, site } from "@/config/site";
+import { mainPhones, site } from "@/config/site";
+import { phoneHref } from "@/data/team";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { revealDelay, useReveal } from "@/lib/reveal";
 import { contactHref } from "@/lib/contactHref";
@@ -54,10 +55,12 @@ export function Contact() {
                 <Mail className="home-contact-icon" strokeWidth={1.75} aria-hidden />
                 <span className="label">{site.email}</span>
               </a>
-              <a href={phoneHref} className="home-contact-link">
-                <Phone className="home-contact-icon" strokeWidth={1.75} aria-hidden />
-                <span className="label">{site.phoneDisplay}</span>
-              </a>
+              {mainPhones.map((member) => (
+                <a key={member.id} href={phoneHref(member.phone)} className="home-contact-link">
+                  <Phone className="home-contact-icon" strokeWidth={1.75} aria-hidden />
+                  <span className="label">{member.phone}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

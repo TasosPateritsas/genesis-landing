@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { phoneHref, site } from "@/config/site";
+import { mainPhones, site } from "@/config/site";
+import { phoneHref } from "@/data/team";
 import { useLocale, useLocalizedPath } from "@/i18n/LocaleProvider";
 import { primaryNav } from "@/lib/routes";
 
@@ -44,7 +45,7 @@ export function Footer({ variant = "light", className }: { variant?: FooterVaria
       title: t.footer.contactTitle,
       links: [
         { label: site.email, href: `mailto:${site.email}` },
-        { label: site.phoneDisplay, href: phoneHref },
+        ...mainPhones.map((member) => ({ label: member.phone, href: phoneHref(member.phone) })),
       ],
     },
   ];
