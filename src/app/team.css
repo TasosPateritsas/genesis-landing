@@ -607,6 +607,14 @@
   translate: -50% 0;
 }
 
+/* Centred, the title runs under the window buttons once the window is narrower than about 335px. */
+@media (max-width: 639px) {
+  .team-terminal-title {
+    left: 16px;
+    translate: none;
+  }
+}
+
 .team-terminal-controls {
   display: flex;
   gap: 8px;
