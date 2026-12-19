@@ -42,6 +42,25 @@ function loadCalendly() {
   return loading;
 }
 
+const CONSENT_KEY = "padsolv-calendly-ok";
+
+/** Consent is kept for this browser tab only (session storage) and is gone when the tab closes. */
+export function hasCalendlyConsent() {
+  try {
+    return window.sessionStorage.getItem(CONSENT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function rememberCalendlyConsent() {
+  try {
+    window.sessionStorage.setItem(CONSENT_KEY, "1");
+  } catch {
+    // Storage blocked: the notice is simply shown again next time.
+  }
+}
+
 export async function openCalendlyPopup(url: string, trigger: HTMLElement | null) {
   let calendly: CalendlyApi;
   try {

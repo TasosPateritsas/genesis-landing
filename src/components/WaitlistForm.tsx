@@ -22,6 +22,7 @@ const copy = {
     note: "We'll only use your email to tell you about the launch.",
     privacy: "Privacy policy",
     invalid: "Please enter a valid email.",
+    failed: "Something went wrong. Please try again.",
     successTitle: "You're on the list!",
     successText: "We'll let you know as soon as Weddingflow launches.",
   },
@@ -38,6 +39,7 @@ const copy = {
     note: "Θα χρησιμοποιήσουμε το email σας μόνο για να σας ενημερώσουμε για το launch.",
     privacy: "Πολιτική απορρήτου",
     invalid: "Συμπληρώστε ένα έγκυρο email.",
+    failed: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
     successTitle: "Είστε στη λίστα!",
     successText: "Θα σας ενημερώσουμε μόλις κυκλοφορήσει το Weddingflow.",
   },
@@ -86,12 +88,12 @@ export function WaitlistForm({ source }: { source: Source }) {
         }),
       });
       if (!res.ok) {
-        setError(t.invalid);
+        setError(res.status === 400 ? t.invalid : t.failed);
         return;
       }
       setSuccess(true);
     } catch {
-      setError(t.invalid);
+      setError(t.failed);
     } finally {
       setLoading(false);
     }

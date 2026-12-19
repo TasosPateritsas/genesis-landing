@@ -1,12 +1,13 @@
 "use client";
 
 import { Calendar, Mail, Phone, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, type MouseEvent, type Ref } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type Ref } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { mainPhones, site } from "@/config/site";
 import { phoneHref } from "@/data/team";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { openCalendlyPopup } from "@/lib/calendly";
+import { CalendlyConsent } from "@/components/CalendlyConsent";
+import { hasCalendlyConsent, openCalendlyPopup, rememberCalendlyConsent } from "@/lib/calendly";
 import { fill } from "@/lib/fill";
 import { revealDelay, useReveal } from "@/lib/reveal";
 
@@ -67,19 +68,43 @@ export function ContactWays() {
   const bookingRef = useRef<HTMLAnchorElement>(null);
   const calendlyUrl = site.booking.calendlyUrl;
 
+  const [askConsent, setAskConsent] = useState(false);
+  const pendingTrigger = useRef<HTMLElement | null>(null);
+
+  function requestBooking(trigger: HTMLElement | null) {
+    if (hasCalendlyConsent()) {
+      void openCalendlyPopup(calendlyUrl, trigger);
+      return;
+    }
+    pendingTrigger.current = trigger;
+    setAskConsent(true);
+  }
+
+  function acceptBooking() {
+    rememberCalendlyConsent();
+    setAskConsent(false);
+    void openCalendlyPopup(calendlyUrl, pendingTrigger.current);
+  }
+
+  function cancelBooking() {
+    setAskConsent(false);
+    pendingTrigger.current?.focus();
+  }
+
   useEffect(() => {
     const openFromHash = () => {
-      if (window.location.hash === "#booking") void openCalendlyPopup(calendlyUrl, bookingRef.current);
+      if (window.location.hash === "#booking") requestBooking(bookingRef.current);
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [calendlyUrl]);
 
   function openBooking(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
-    void openCalendlyPopup(calendlyUrl, event.currentTarget);
+    requestBooking(event.currentTarget);
   }
 
   return (
@@ -147,6 +172,7 @@ export function ContactWays() {
           </div>
         </div>
       </div>
+      <CalendlyConsent open={askConsent} onAccept={acceptBooking} onCancel={cancelBooking} />
     </section>
   );
 }

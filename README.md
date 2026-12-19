@@ -42,6 +42,21 @@ npm start
 - Team
 - Contact
 
+## Contact form email
+
+The contact form and the launch list email the team through [EmailJS](https://www.emailjs.com) (`src/lib/mail.ts`), called from the server. Messages go to `info@padsolv.com`, which Cloudflare Email Routing forwards to all three of us, with the visitor's address as Reply-To. If the variables below are missing, the forms show an error instead of pretending to send.
+
+Set these in the Cloudflare dashboard (Workers & Pages, genesis-landing, Settings, Variables and Secrets), or in `.dev.vars` locally:
+
+| Name | Type | Where to find it |
+| --- | --- | --- |
+| `EMAILJS_SERVICE_ID` | text | EmailJS, Email Services |
+| `EMAILJS_TEMPLATE_ID` | text | EmailJS, Email Templates |
+| `EMAILJS_PUBLIC_KEY` | text | EmailJS, Account, General |
+| `EMAILJS_PRIVATE_KEY` | secret | EmailJS, Account, General |
+
+In EmailJS, turn on "Allow EmailJS API for non-browser applications" under Account, Security. Without it the server call is refused. Template fields: To `{{to_email}}`, Subject `{{subject}}`, Reply-To `{{reply_to}}`, content `{{message}}`.
+
 ## Deploy
 
 Connected to Vercel from the `main` branch.

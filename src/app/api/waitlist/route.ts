@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { addWaitlistEntry, type WaitlistLocale, type WaitlistRole, type WaitlistSource } from "@/lib/waitlistStore";
+import { sendMail } from "@/lib/mail";
+
+type WaitlistRole = "couple" | "venue" | "pro" | null;
+type WaitlistSource = "home" | "weddingflow";
+type WaitlistLocale = "en" | "el";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 8;
@@ -71,15 +75,28 @@ export async function POST(request: Request) {
         ? "/el/privacy"
         : "/privacy";
 
-  const result = addWaitlistEntry({
-    email,
-    role,
-    locale,
-    source,
-    consent_text,
-    consent_page,
-  });
+  try {
+    await sendMail({
+      subject: `Launch list signup: ${source === "weddingflow" ? "Weddingflow" : "home page"}`,
+      replyTo: email,
+      text: [
+        "Someone joined the launch list on padsolv.com.",
+        "",
+        `Email: ${email}`,
+        `Role: ${role ?? "not given"}`,
+        `Language: ${locale}`,
+        `Signed up from: ${source}`,
+        `Time: ${new Date().toISOString()}`,
+        "",
+        "They agreed to this wording:",
+        consent_text,
+        `(${consent_page})`,
+      ].join("\n"),
+    });
+  } catch (error) {
+    console.error("waitlist: could not send the notification", error instanceof Error ? error.message : error);
+    return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
+  }
 
-  // No confirmation email — local mock store only (no mailer / DB in repo).
-  return NextResponse.json({ ok: true, created: result.created });
+  return NextResponse.json({ ok: true });
 }

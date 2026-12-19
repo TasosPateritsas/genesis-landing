@@ -9,7 +9,7 @@ export type ContactInquiry = {
   startedAt?: number;
 };
 
-/** Posts to the contact route. fail@genesis.studio still rejects, so the error state can be checked. */
+/** Posts to the contact route, which emails the team. Throws when the message was not delivered. */
 export async function submitContactInquiry(inquiry: ContactInquiry): Promise<void> {
   const response = await fetch("/api/contact", {
     method: "POST",

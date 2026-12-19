@@ -1240,3 +1240,74 @@
     animation: none;
   }
 }
+
+.consent-dialog {
+  width: min(440px, calc(100vw - 32px));
+  margin: auto;
+  padding: 28px;
+  border: 1px solid rgba(15, 110, 86, 0.18);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #14181a;
+  box-shadow: 0 24px 60px rgba(11, 59, 48, 0.22);
+}
+
+.consent-dialog::backdrop {
+  background: rgba(11, 59, 48, 0.45);
+}
+
+.consent-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.consent-body {
+  margin-top: 10px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.consent-link {
+  color: var(--g-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.consent-accept,
+.consent-cancel {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.consent-accept {
+  border: 1px solid var(--g-brand);
+  background: var(--g-brand);
+  color: #ffffff;
+}
+
+.consent-cancel {
+  border: 1px solid rgba(15, 110, 86, 0.28);
+  background: transparent;
+  color: var(--g-brand);
+}
+
+.consent-accept:focus-visible,
+.consent-cancel:focus-visible,
+.consent-link:focus-visible {
+  outline: 2px solid var(--g-brand);
+  outline-offset: 2px;
+}

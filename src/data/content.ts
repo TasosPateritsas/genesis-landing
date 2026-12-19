@@ -92,6 +92,7 @@ export type Dictionary = {
       message: { title: string; body: string };
       /** `{minutes}` is filled from `site.booking.durationMin`. */
       booking: { title: string; body: string; link: string };
+      bookingConsent: { title: string; body: string; accept: string; cancel: string; policy: string };
       email: { title: string; body: string };
       phone: { title: string; body: string };
     };
@@ -337,6 +338,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
           body: "Pick a {minutes}-minute slot that suits you.",
           link: "Open the calendar",
         },
+        bookingConsent: {
+          title: "Open the booking calendar?",
+          body: "Booking runs on Calendly, a third-party service. Opening it loads content from calendly.com, which may set cookies and receives your IP address. Nothing is loaded until you continue.",
+          accept: "Continue to Calendly",
+          cancel: "Not now",
+          policy: "Cookie Policy",
+        },
         email: { title: "Email us", body: "For briefs, questions or a quick hello." },
         phone: { title: "Call us", body: "Mon–Fri 09:00–18:00 · Sat 10:00–14:00" },
       },
@@ -455,49 +463,73 @@ export const dictionaries: Record<Locale, Dictionary> = {
       cookies: "Cookie Policy",
     },
     legal: {
-      updated: "Working draft. The final text will be confirmed before launch.",
+      updated: "Last updated: 19 December 2026.",
       privacy: {
         title: "Privacy Policy",
         description:
-          "How PADsolv handles the name and email you send through the contact form, and the rights you have over that data.",
+          "What personal data PADsolv collects through this site, why, who receives it, how long we keep it, and your rights.",
         sections: [
           {
             heading: "Who is responsible",
-            body: "{name} is operated by Despoina Ntolka, Pantelis Karamailis and Anastasis Pateritsas, working as freelancers in Athens, Greece. For anything about your data, write to {email}.",
+            body: "{name} is run by Despoina Ntolka, Pantelis Karamailis and Anastasis Pateritsas, three freelance engineers based in Athens, Greece. Together we decide how your data is used. For anything about your data, write to {email}.",
           },
           {
-            heading: "What we collect",
-            body: "When you write to us through the contact form, we collect your name, your email address, the category you choose and the message you send.",
+            heading: "What we collect and why",
+            body: "- Contact form: your name, email address, the category you choose and your message. We use them to reply and, if you ask, to prepare a proposal. Legal basis: steps taken at your request before a contract (Article 6(1)(b) GDPR).\n- Launch list: your email address, optionally your role, the language and page you signed up from, and the wording you agreed to. We use them only to tell you when the product launches. Legal basis: your consent (Article 6(1)(a)).\n- Email, phone and booking: if you write to a @padsolv.com address, call us or book a call, we keep what you send and the details of the call so we can answer you. Legal basis: steps taken at your request, or our legitimate interest in running our business (Article 6(1)(b) and (f)).\n- Technical data: when you visit, our hosting provider processes your IP address and basic request details (page, time, browser) to deliver the site and keep it secure. Legal basis: our legitimate interest in a working, secure site (Article 6(1)(f)).",
           },
           {
-            heading: "Why we collect it",
-            body: "We use that information only to reply to your enquiry and, if you ask us to, to prepare a proposal. We do not sell it and we do not use it for advertising.",
+            heading: "What we do not do",
+            body: "We do not sell your data. We do not run analytics, advertising or social media trackers on this site, we do not profile visitors and we make no automated decisions about you.",
+          },
+          {
+            heading: "Who receives your data",
+            body: "Only the providers we need to run the site and answer you:\n\n- Cloudflare, Inc.: hosts and delivers this site and forwards email sent to @padsolv.com addresses.\n- Google (Gmail): the personal inboxes of the three of us, where forwarded email arrives.\n- EmailJS: delivers what you send through the contact form and the launch list to our inbox.\n- Calendly: only if you choose to book a call. See the Cookie Policy.\n\nWe do not share your data with anyone else, except where the law requires it.",
+          },
+          {
+            heading: "Transfers outside the EU",
+            body: "Cloudflare, Google and Calendly are based in the United States. Where any of our providers handles your data outside the EU, the transfer relies on the EU–US Data Privacy Framework or on the EU Standard Contractual Clauses.",
           },
           {
             heading: "How long we keep it",
-            body: "We keep enquiry messages for as long as we need them to answer you and to keep a record of the work we discussed. You can ask us to delete them.",
+            body: "- Contact enquiries: up to 24 months after our last exchange with you. If we work together, we keep what the contract and the law (for example tax records) require.\n- Launch list: until you unsubscribe, or 12 months after we send the launch email, whichever comes first.\n- Server logs: kept by our hosting provider for a short period only.\n\nYou can ask us to delete your data sooner at any time.",
           },
           {
             heading: "Your rights",
-            body: "You can ask to access, correct or delete your data, or to limit how we use it. Write to {email}. You can also lodge a complaint with the Hellenic Data Protection Authority.",
+            body: "You can ask us to access, correct or delete your data, to limit or object to how we use it, and to give you a copy you can move elsewhere. Where we rely on your consent, you can withdraw it at any time. Write to {email}; we answer within one month.\n\nYou can also lodge a complaint with the Hellenic Data Protection Authority (www.dpa.gr).",
+          },
+          {
+            heading: "Changes",
+            body: "If we change how we handle your data, we will update this page and its date.",
           },
         ],
       },
       cookies: {
         title: "Cookie Policy",
-        description: "Which cookies PADsolv uses today, and why.",
+        description: "Which cookies and similar storage PADsolv uses. Short answer: none, apart from Calendly when you book a call.",
         sections: [
           {
-            heading: "What we use today",
-            body: "This site sets only the cookies that are strictly necessary to show you the pages and to remember a choice the site itself needs in order to work.",
+            heading: "The short version",
+            body: "This site sets no cookies and stores nothing in your browser, so there is no cookie banner. We use no analytics, advertising or social media trackers.",
           },
           {
-            heading: "What we do not use",
-            body: "We do not use analytics cookies, advertising cookies or embedded third-party players. If we add any of those later, this page will say so before they are switched on.",
+            heading: "Booking a call (Calendly)",
+            body: "Calendly is the only third-party service on the site. It loads only after you choose to book and confirm in the notice that appears; until then nothing from Calendly is loaded. Once it loads, Calendly can set its own cookies and receives your IP address, under its own privacy policy.\n\nWe remember your confirmation only for the current browser tab, in session storage. It is removed when you close the tab.",
+          },
+          {
+            heading: "Fonts, images and video",
+            body: "Fonts, images and videos on this site are served from our own domain. They do not contact other companies.",
+          },
+          {
+            heading: "Links to other sites",
+            body: "Links to GitHub, LinkedIn, Google and our clients' websites open other sites. Their cookies and privacy policies apply once you leave.",
           },
           {
             heading: "Your browser",
-            body: "You can block or delete cookies in your browser. Strictly necessary cookies are required for the site to load correctly.",
+            body: "You can block or delete cookies and site storage in your browser settings at any time.",
+          },
+          {
+            heading: "If this changes",
+            body: "If we ever add analytics or other third-party tools, this page will say so and we will ask for your consent before they switch on.",
           },
         ],
       },
@@ -745,6 +777,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
           body: "Διαλέξτε ένα {minutes}λεπτο που σας βολεύει.",
           link: "Ανοίξτε το ημερολόγιο",
         },
+        bookingConsent: {
+          title: "Να ανοίξει το ημερολόγιο κρατήσεων;",
+          body: "Οι κρατήσεις γίνονται μέσω Calendly, υπηρεσίας τρίτου. Το άνοιγμα φορτώνει περιεχόμενο από το calendly.com, το οποίο μπορεί να ορίσει cookies και λαμβάνει τη διεύθυνση IP σας. Τίποτα δεν φορτώνεται μέχρι να συνεχίσετε.",
+          accept: "Συνέχεια στο Calendly",
+          cancel: "Όχι τώρα",
+          policy: "Πολιτική Cookies",
+        },
         email: { title: "Στείλτε email", body: "Για brief, ερωτήσεις ή ένα γρήγορο γεια." },
         phone: { title: "Καλέστε μας", body: "Δευ–Παρ 09:00–18:00 · Σάβ 10:00–14:00" },
       },
@@ -864,49 +903,73 @@ export const dictionaries: Record<Locale, Dictionary> = {
       cookies: "Πολιτική cookies",
     },
     legal: {
-      updated: "Πρόχειρο κείμενο. Το τελικό κείμενο θα επιβεβαιωθεί πριν από τη δημοσίευση.",
+      updated: "Τελευταία ενημέρωση: 19 Δεκεμβρίου 2026.",
       privacy: {
-        title: "Πολιτική απορρήτου",
+        title: "Πολιτική Απορρήτου",
         description:
-          "Πώς η PADsolv χειρίζεται το όνομα και το email που στέλνετε μέσω της φόρμας επικοινωνίας, και ποια δικαιώματα έχετε πάνω σε αυτά τα δεδομένα.",
+          "Ποια προσωπικά δεδομένα συλλέγει η PADsolv μέσω αυτού του site, γιατί, ποιος τα λαμβάνει, πόσο τα κρατάμε και ποια είναι τα δικαιώματά σας.",
         sections: [
           {
-            heading: "Ποιοι είναι υπεύθυνοι",
-            body: "Η {name} λειτουργεί από τη Δέσποινα Ντόλκα, τον Παντελή Καραμαΐλη και τον Αναστάση Πατερίτσα, ελεύθερους επαγγελματίες με έδρα την Αθήνα. Για οτιδήποτε αφορά τα δεδομένα σας, γράψτε στο {email}.",
+            heading: "Ποιος είναι υπεύθυνος",
+            body: "Η {name} λειτουργεί από τη Δέσποινα Ντόλκα, τον Παντελή Καραμαϊλή και τον Αναστάση Πατερίτσα, τρεις ελεύθερους επαγγελματίες μηχανικούς στην Αθήνα. Αποφασίζουμε από κοινού πώς χρησιμοποιούνται τα δεδομένα σας. Για οτιδήποτε αφορά τα δεδομένα σας, γράψτε στο {email}.",
           },
           {
-            heading: "Τι συλλέγουμε",
-            body: "Όταν μας γράφετε μέσω της φόρμας επικοινωνίας, συλλέγουμε το όνομά σας, τη διεύθυνση email, την κατηγορία που επιλέγετε και το μήνυμα που στέλνετε.",
+            heading: "Τι συλλέγουμε και γιατί",
+            body: "- Φόρμα επικοινωνίας: το όνομά σας, το email σας, την κατηγορία που επιλέγετε και το μήνυμά σας. Τα χρησιμοποιούμε για να απαντήσουμε και, αν το ζητήσετε, να ετοιμάσουμε προσφορά. Νομική βάση: ενέργειες κατόπιν αιτήματός σας πριν από τη σύναψη σύμβασης (άρθρο 6 παρ. 1 β΄ ΓΚΠΔ).\n- Λίστα launch: το email σας, προαιρετικά τον ρόλο σας, τη γλώσσα και τη σελίδα από την οποία εγγραφήκατε, καθώς και το κείμενο που αποδεχτήκατε. Τα χρησιμοποιούμε μόνο για να σας ενημερώσουμε όταν κυκλοφορήσει το προϊόν. Νομική βάση: η συγκατάθεσή σας (άρθρο 6 παρ. 1 α΄).\n- Email, τηλέφωνο και κρατήσεις: αν γράψετε σε διεύθυνση @padsolv.com, μας καλέσετε ή κλείσετε ραντεβού, κρατάμε όσα μας στείλετε και τα στοιχεία της κλήσης για να σας απαντήσουμε. Νομική βάση: ενέργειες κατόπιν αιτήματός σας ή έννομο συμφέρον μας να λειτουργούμε την επιχείρησή μας (άρθρο 6 παρ. 1 β΄ και στ΄).\n- Τεχνικά δεδομένα: όταν επισκέπτεστε το site, ο πάροχος φιλοξενίας επεξεργάζεται τη διεύθυνση IP και βασικά στοιχεία του αιτήματος (σελίδα, ώρα, browser) για να παραδώσει το site και να το προστατεύει. Νομική βάση: έννομο συμφέρον μας για ένα λειτουργικό και ασφαλές site (άρθρο 6 παρ. 1 στ΄).",
           },
           {
-            heading: "Γιατί τα συλλέγουμε",
-            body: "Χρησιμοποιούμε αυτά τα στοιχεία μόνο για να απαντήσουμε στο αίτημά σας και, αν μας το ζητήσετε, για να ετοιμάσουμε μια πρόταση. Δεν τα πουλάμε και δεν τα χρησιμοποιούμε για διαφήμιση.",
+            heading: "Τι δεν κάνουμε",
+            body: "Δεν πουλάμε τα δεδομένα σας. Δεν χρησιμοποιούμε analytics, διαφημιστικά ή social trackers σε αυτό το site, δεν κάνουμε profiling επισκεπτών και δεν παίρνουμε αυτοματοποιημένες αποφάσεις για εσάς.",
           },
           {
-            heading: "Για πόσο τα κρατάμε",
-            body: "Κρατάμε τα μηνύματα για όσο χρειάζεται ώστε να σας απαντήσουμε και να έχουμε αρχείο της συζήτησης. Μπορείτε να μας ζητήσετε να τα διαγράψουμε.",
+            heading: "Ποιος λαμβάνει τα δεδομένα σας",
+            body: "Μόνο οι πάροχοι που χρειαζόμαστε για να λειτουργεί το site και να σας απαντάμε:\n\n- Cloudflare, Inc.: φιλοξενεί και παραδίδει το site και προωθεί τα email που στέλνονται σε διευθύνσεις @padsolv.com.\n- Google (Gmail): τα προσωπικά εισερχόμενα των τριών μας, όπου φτάνουν τα προωθημένα email.\n- EmailJS: παραδίδει στο inbox μας όσα στέλνετε από τη φόρμα επικοινωνίας και τη λίστα launch.\n- Calendly: μόνο αν επιλέξετε να κλείσετε ραντεβού. Δείτε την Πολιτική Cookies.\n\nΔεν μοιραζόμαστε τα δεδομένα σας με κανέναν άλλον, εκτός αν το απαιτεί ο νόμος.",
+          },
+          {
+            heading: "Διαβιβάσεις εκτός ΕΕ",
+            body: "Η Cloudflare, η Google και το Calendly εδρεύουν στις ΗΠΑ. Όταν κάποιος πάροχός μας επεξεργάζεται τα δεδομένα σας εκτός ΕΕ, βασιζόμαστε στο πλαίσιο προστασίας δεδομένων ΕΕ–ΗΠΑ (Data Privacy Framework) ή στις Τυποποιημένες Συμβατικές Ρήτρες της ΕΕ.",
+          },
+          {
+            heading: "Πόσο τα κρατάμε",
+            body: "- Μηνύματα επικοινωνίας: έως 24 μήνες μετά την τελευταία μας επικοινωνία. Αν συνεργαστούμε, κρατάμε ό,τι απαιτούν η σύμβαση και ο νόμος (π.χ. φορολογικά στοιχεία).\n- Λίστα launch: μέχρι να διαγραφείτε ή 12 μήνες μετά την αποστολή του email κυκλοφορίας, ό,τι προηγηθεί.\n- Logs του διακομιστή: τα κρατά ο πάροχος φιλοξενίας μόνο για σύντομο διάστημα.\n\nΜπορείτε να ζητήσετε τη διαγραφή των δεδομένων σας νωρίτερα, οποτεδήποτε.",
           },
           {
             heading: "Τα δικαιώματά σας",
-            body: "Μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των δεδομένων σας, ή περιορισμό της χρήσης τους. Γράψτε στο {email}. Μπορείτε επίσης να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα.",
+            body: "Μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των δεδομένων σας, περιορισμό ή αντίρρηση στη χρήση τους και αντίγραφο που μπορείτε να μεταφέρετε αλλού. Όπου βασιζόμαστε στη συγκατάθεσή σας, μπορείτε να την ανακαλέσετε οποτεδήποτε. Γράψτε στο {email}· απαντάμε εντός ενός μήνα.\n\nΜπορείτε επίσης να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (www.dpa.gr).",
+          },
+          {
+            heading: "Αλλαγές",
+            body: "Αν αλλάξει ο τρόπος που χειριζόμαστε τα δεδομένα σας, θα ενημερώσουμε αυτή τη σελίδα και την ημερομηνία της.",
           },
         ],
       },
       cookies: {
-        title: "Πολιτική cookies",
-        description: "Ποια cookies χρησιμοποιεί σήμερα η PADsolv και γιατί.",
+        title: "Πολιτική Cookies",
+        description: "Ποια cookies και παρόμοια αποθήκευση χρησιμοποιεί η PADsolv. Συνοπτικά: καμία, εκτός από το Calendly όταν κλείνετε ραντεβού.",
         sections: [
           {
-            heading: "Τι χρησιμοποιούμε σήμερα",
-            body: "Αυτός ο ιστότοπος θέτει μόνο τα cookies που είναι απολύτως απαραίτητα για να εμφανίζονται οι σελίδες και για να θυμάται μια επιλογή που χρειάζεται ο ίδιος για να λειτουργεί.",
+            heading: "Συνοπτικά",
+            body: "Αυτό το site δεν ορίζει cookies και δεν αποθηκεύει τίποτα στον browser σας, γι' αυτό δεν υπάρχει banner cookies. Δεν χρησιμοποιούμε analytics, διαφημιστικά ή social trackers.",
           },
           {
-            heading: "Τι δεν χρησιμοποιούμε",
-            body: "Δεν χρησιμοποιούμε cookies ανάλυσης, διαφημιστικά cookies ή ενσωματωμένους players τρίτων. Αν προσθέσουμε κάτι από αυτά αργότερα, η σελίδα αυτή θα το αναφέρει πριν ενεργοποιηθούν.",
+            heading: "Κράτηση ραντεβού (Calendly)",
+            body: "Το Calendly είναι η μόνη υπηρεσία τρίτου στο site. Φορτώνει μόνο αφού επιλέξετε να κλείσετε ραντεβού και επιβεβαιώσετε στην ειδοποίηση που εμφανίζεται· μέχρι τότε δεν φορτώνεται τίποτα από το Calendly. Όταν φορτώσει, το Calendly μπορεί να ορίσει δικά του cookies και λαμβάνει τη διεύθυνση IP σας, σύμφωνα με τη δική του πολιτική απορρήτου.\n\nΤην επιβεβαίωσή σας την κρατάμε μόνο για την τρέχουσα καρτέλα του browser, σε session storage. Διαγράφεται όταν κλείσετε την καρτέλα.",
           },
           {
-            heading: "Το πρόγραμμα περιήγησής σας",
-            body: "Μπορείτε να αποκλείσετε ή να διαγράψετε τα cookies από το πρόγραμμα περιήγησής σας. Τα απολύτως απαραίτητα cookies χρειάζονται για να φορτώνει σωστά ο ιστότοπος.",
+            heading: "Γραμματοσειρές, εικόνες και βίντεο",
+            body: "Οι γραμματοσειρές, οι εικόνες και τα βίντεο αυτού του site σερβίρονται από το δικό μας domain. Δεν επικοινωνούν με άλλες εταιρείες.",
+          },
+          {
+            heading: "Σύνδεσμοι σε άλλα sites",
+            body: "Οι σύνδεσμοι προς GitHub, LinkedIn, Google και τα sites των πελατών μας ανοίγουν άλλα sites. Μόλις φύγετε, ισχύουν τα δικά τους cookies και οι δικές τους πολιτικές απορρήτου.",
+          },
+          {
+            heading: "Ο browser σας",
+            body: "Μπορείτε να μπλοκάρετε ή να διαγράψετε cookies και αποθηκευμένα δεδομένα sites από τις ρυθμίσεις του browser σας οποτεδήποτε.",
+          },
+          {
+            heading: "Αν αλλάξει κάτι",
+            body: "Αν ποτέ προσθέσουμε analytics ή άλλα εργαλεία τρίτων, η σελίδα αυτή θα το αναφέρει και θα ζητήσουμε τη συγκατάθεσή σας πριν ενεργοποιηθούν.",
           },
         ],
       },
